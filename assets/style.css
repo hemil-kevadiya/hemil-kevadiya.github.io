@@ -105,6 +105,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .points li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg) scale(.7)}
 .points strong{color:var(--text);font-weight:600}
 .f-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.featured+.featured{margin-top:28px}
+.f-shots.land-shots{grid-template-columns:repeat(2,1fr)}
+.f-shots .land{aspect-ratio:16/9}
 @media (max-width:900px){.featured{grid-template-columns:1fr;padding:24px}.f-shots{grid-template-columns:repeat(4,minmax(120px,1fr));overflow-x:auto;padding-bottom:6px}}
 
 /* shots */

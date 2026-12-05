@@ -139,6 +139,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 /* wip */
 .wip{display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:20px;border:1px dashed color-mix(in srgb,#f5c542 50%,var(--line));background:var(--surface);--c:#f5c542}
 .wip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.wip+.wip{margin-top:20px}
 .wip h3{font-size:1.25rem;margin-bottom:6px}.wip p{margin:0;color:var(--muted)}
 
 /* timeline */

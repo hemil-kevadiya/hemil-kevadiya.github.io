@@ -1,0 +1,91 @@
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle (remembered per browser).
+  document.querySelector('.theme-btn').addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // Nav border on scroll + active section highlight.
+  var nav = document.querySelector('.nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', scrollY > 8); };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+
+  if ('IntersectionObserver' in window) {
+    var sections = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { sections.observe(s); });
+
+    // Reveal on scroll.
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Copy email.
+  var copy = document.querySelector('.copy');
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = 'Copied!'; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(copy.dataset.copy).then(done, function () {});
+  });
+
+  // Screenshot lightbox, navigates within one game's gallery.
+  var lb = document.querySelector('.lightbox');
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('figcaption');
+  var set = [], idx = 0;
+  var show = function (i) {
+    idx = (i + set.length) % set.length;
+    lbImg.src = set[idx].src;
+    lbImg.alt = set[idx].alt;
+    lbCap.textContent = set[idx].alt;
+    lb.querySelectorAll('.lb-nav').forEach(function (b) { b.hidden = set.length < 2; });
+  };
+  document.querySelectorAll('.gallery').forEach(function (g) {
+    var imgs = Array.prototype.slice.call(g.querySelectorAll('img'));
+    g.querySelectorAll('.shot').forEach(function (btn, i) {
+      btn.setAttribute('aria-label', 'Enlarge: ' + imgs[i].alt);
+      btn.addEventListener('click', function () {
+        set = imgs; show(i);
+        if (lb.showModal) lb.showModal();
+      });
+    });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  // On desktop-style devices (mouse + hover), open external links in a new tab.
+  try {
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+    }
+  } catch (e) {}
+})();

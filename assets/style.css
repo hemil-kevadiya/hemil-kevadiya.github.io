@@ -71,6 +71,10 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .p1{left:50%;top:10px;transform:translateX(-50%);z-index:3;animation:float 6s ease-in-out infinite}
 .p2{left:4%;top:70px;transform:rotate(-9deg);z-index:2;opacity:.9;animation:float2 7s ease-in-out infinite}
 .p3{right:4%;top:70px;transform:rotate(9deg);z-index:1;opacity:.9;animation:float3 7.5s ease-in-out infinite}
+.phone.land{width:260px;border-radius:16px;padding:6px}
+.phone.land img{border-radius:11px}
+.p2.land{left:-4%;top:130px}
+.p3.land{right:-4%;top:130px}
 @keyframes float{50%{transform:translateX(-50%) translateY(-12px)}}
 @keyframes float2{50%{transform:rotate(-7deg) translateY(-10px)}}
 @keyframes float3{50%{transform:rotate(7deg) translateY(-10px)}}
@@ -80,6 +84,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
   .hero-in{gap:8px}
   .hero-art{height:clamp(260px,80vw,360px);order:-1;max-width:420px;width:100%;margin:0 auto}
   .phone{width:clamp(110px,36vw,150px)}.p2,.p3{top:40px}
+  .phone.land{width:clamp(120px,42vw,175px)}.p2.land,.p3.land{top:90px}.p2.land{left:-2%}.p3.land{right:-2%}
 }
 
 /* sections */

@@ -22,9 +22,10 @@
   if ('IntersectionObserver' in window) {
     var sections = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting && links[e.target.id]) {
+        var key = e.target.dataset.nav || e.target.id;
+        if (e.isIntersecting && links[key]) {
           Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
-          links[e.target.id].classList.add('active');
+          links[key].classList.add('active');
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });

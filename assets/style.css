@@ -158,6 +158,11 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .timeline p a{color:var(--a1)}
 @media (max-width:900px){.case{padding:24px}}
 
+#case-studies{padding-bottom:0}
+#case-studies+.section{padding-top:0}
+.nav-links .short{display:none}
+@media (max-width:600px){.nav-links .long{display:none}.nav-links .short{display:inline}.nav-links a{padding:8px 5px}}
+
 /* wip */
 .wip{display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:20px;border:1px dashed color-mix(in srgb,#f5c542 50%,var(--line));background:var(--surface);--c:#f5c542}
 .wip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}

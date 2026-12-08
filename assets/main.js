@@ -80,16 +80,25 @@
     if (e.key === 'ArrowRight') show(idx + 1);
   });
 
-  // Short gameplay clips: muted loops that play only while on screen; tap to pause.
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-  document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
-    v.muted = true;
-    if (reduced || !('IntersectionObserver' in window)) { v.controls = true; return; }
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) play(v); else v.pause(); });
-    }, { threshold: 0.4 }).observe(v);
-    v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
+  // Gameplay recordings: tap to play or pause, pause when scrolled out of view.
+  document.querySelectorAll('.clip').forEach(function (c) {
+    var v = c.querySelector('video'), box = c.querySelector('.clip-vid'), time = c.querySelector('.clip-time');
+    var toggle = function () {
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    };
+    box.addEventListener('click', toggle);
+    v.addEventListener('play', function () { c.classList.add('playing'); });
+    v.addEventListener('pause', function () { c.classList.remove('playing'); });
+    v.addEventListener('ended', function () { c.classList.remove('playing'); v.currentTime = 0; });
+    v.addEventListener('loadedmetadata', function () {
+      var s = Math.round(v.duration);
+      time.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (!e.isIntersecting) v.pause(); });
+      }, { threshold: 0.2 }).observe(v);
+    }
   });
 
   // On desktop-style devices (mouse + hover), open external links in a new tab.

@@ -63,7 +63,7 @@
   };
   document.querySelectorAll('.gallery').forEach(function (g) {
     var imgs = Array.prototype.slice.call(g.querySelectorAll('img'));
-    g.querySelectorAll('.shot').forEach(function (btn, i) {
+    g.querySelectorAll('button.shot').forEach(function (btn, i) {
       btn.setAttribute('aria-label', 'Enlarge: ' + imgs[i].alt);
       btn.addEventListener('click', function () {
         set = imgs; show(i);
@@ -78,6 +78,18 @@
   lb.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  // Short gameplay clips: muted loops that play only while on screen; tap to pause.
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
+    v.muted = true;
+    if (reduced || !('IntersectionObserver' in window)) { v.controls = true; return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) play(v); else v.pause(); });
+    }, { threshold: 0.4 }).observe(v);
+    v.addEventListener('click', function () { if (v.paused) play(v); else v.pause(); });
   });
 
   // On desktop-style devices (mouse + hover), open external links in a new tab.

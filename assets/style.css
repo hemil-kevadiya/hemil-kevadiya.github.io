@@ -144,6 +144,20 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .card .links{margin-top:auto;padding-top:18px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.shots-row .shot{height:210px}.shots-row .square{height:170px}.card.wide .shots-row .land{height:160px}}
 
+/* case study */
+.case{padding:36px;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface) 60%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.case h3{font-size:1.25rem;margin:32px 0 10px}
+.case h3:first-child{margin-top:0}
+.case p{margin:0;color:var(--muted);max-width:720px}
+.case .points{margin-top:0;max-width:720px}
+.case p+.points{margin-top:14px}
+.case figure{margin:20px 0 0;max-width:420px}
+.case figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.case figcaption{margin-top:8px;font-size:.85rem;color:var(--muted)}
+.case .links{margin-top:32px}
+.timeline p a{color:var(--a1)}
+@media (max-width:900px){.case{padding:24px}}
+
 /* wip */
 .wip{display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:20px;border:1px dashed color-mix(in srgb,#f5c542 50%,var(--line));background:var(--surface);--c:#f5c542}
 .wip-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}

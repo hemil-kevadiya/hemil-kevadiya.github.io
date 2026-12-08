@@ -82,12 +82,13 @@
       <div class="f-text">
         <div class="tags"><span class="tag">Puzzle</span><span class="tag soft">Solo · Shipped</span></div>
         <h3>Blobbu’s Adventures: Hashi</h3>
-        <p>A bridge-building logic puzzle I designed, built and shipped on my own. Every level is guaranteed solvable by a custom solver, and the whole content pipeline runs through tools I wrote for the Unity Editor.</p>
+        <p>A bridge-building logic puzzle I designed, built and shipped on my own. Every level is solvable by logic alone, checked by a custom solver I wrote, and the whole content pipeline runs through tools I wrote for the Unity Editor.</p>
         <ul class="points">
-          <li><strong>Custom solver and level generator</strong> for producing and validating puzzles</li>
+          <li><strong>Custom logic solver</strong> that validates and difficulty-rates puzzles, rejecting any that need guessing or have multiple solutions</li>
           <li><strong>150 levels</strong> on a structured difficulty curve</li>
           <li><strong>Editor tooling</strong> for authoring and checking puzzles</li>
-          <li><strong>Data-driven polish:</strong> used player analytics to improve the tutorial</li>
+          <li><strong>Data-driven tutorial redesign:</strong> raised CrazyGames conversion (players who play past 1 minute) from ~18% to a steady 35-40%</li>
+          <li><strong>Rated 9.2/10 across 65 votes</strong> on CrazyGames, with players returning over several days to finish all 150 levels</li>
         </ul>
         <div class="links">
           <a class="btn store" href="https://just-one-more-build.itch.io/blobbus-adventures">
@@ -98,6 +99,8 @@
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.5.7.9.5L20.4 12.9a.6.6 0 0 0 0-1L4.9 2.3c-.4-.2-.9.1-.9.5z"/></svg>
             Google Play
           </a>
+          <a class="btn store" href="#hashi-case-study">Read case study: tutorial</a>
+          <a class="btn store" href="#hashi-solver-case-study">Read case study: solver</a>
         </div>
       </div>
       <div class="f-shots gallery">
@@ -219,9 +222,10 @@
           <div class="tags"><span class="tag">Puzzle · PC</span><span class="tag soft">Internship · Smash Game Studios</span></div>
           <h3>Puzzle Dazzle</h3>
           <p>A block-matching puzzle game where music and visuals move together, with 50+ handcrafted levels in Arcade Mode and a Survival Mode with global leaderboards. Released on Steam.</p>
-          <p class="role"><span>My work</span> Refactored core systems and optimized CPU-intensive game logic, improving performance and stability on low-end devices.</p>
+          <p class="role"><span>My work</span> Proposed and carried out a rewrite of the legacy codebase: event-driven architecture, data-driven levels and an allocation-free game loop, so the game stays playable on low-end machines.</p>
           <div class="links">
             <a class="btn store" href="https://store.steampowered.com/app/1588790/Puzzle_Dazzle/">Steam</a>
+            <a class="btn store" href="#puzzle-dazzle-case-study">Read case study</a>
           </div>
         </div>
       </article>
@@ -243,6 +247,111 @@
     </article>
   </section>
 
+  <section class="section wrap" id="puzzle-dazzle-case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Rewriting a legacy codebase for low-end hardware</h2>
+      <p class="sub">Puzzle Dazzle · Game Developer Intern, Smash Game Studios (Jun–Sep 2024) · Steam</p>
+    </div>
+    <article class="case reveal" style="--c:#ff4d8d">
+      <h3>The problem</h3>
+      <p>I joined Puzzle Dazzle, a music-driven block-matching game for Steam, with a codebase that was hard to extend and, worse, became unplayable after a certain point in a session. Systems depended on each other everywhere: the UI told the game manager to advance the level, and the level manager reached back into the UI to update it. Objects were referenced by strings. Levels were hard-coded, so adding one meant editing five different classes. The main loop was built on async/await, which allocated garbage constantly; the resulting GC spikes grew until the game stuttered badly enough to stop being playable on low-end machines.</p>
+
+      <h3>The decision</h3>
+      <p>The game degraded the longer it ran, and the cause was in the architecture, so bug fixes couldn't solve it. Patching would have cost more time than replacing it, so I proposed a rewrite to my lead and got the go-ahead. I rewrote the codebase in roughly 15–20 days.</p>
+
+      <h3>What I changed</h3>
+      <ul class="points">
+        <li><strong>Event-driven architecture:</strong> systems communicate through events (publish/subscribe) and don't know each other exist. The UI subscribes to game events and gameplay code never references UI, so each system can change independently.</li>
+        <li><strong>Data-driven levels:</strong> level definitions moved into ScriptableObjects. Adding a level went from editing five classes to creating one asset.</li>
+        <li><strong>No string lookups:</strong> typed references and enums replaced strings, removing a source of bugs and allocations.</li>
+        <li><strong>Allocation-free game loop:</strong> I removed the async/await-driven loop that was generating garbage, and used object pooling (my first time) for frequently spawned objects.</li>
+      </ul>
+
+      <h3>Result</h3>
+      <p>The game no longer degraded over a session: the GC spikes that made it unplayable were gone, load times improved, bugs dropped, and new levels became quick to add. It shipped on Steam with 50+ handcrafted levels, an arcade mode and a survival mode with global leaderboards.</p>
+
+      <h3>What I learned</h3>
+      <p>Task-based async/await in a per-frame loop allocates on every call, and that garbage is what causes GC spikes. I now keep gameplay loops allocation-free and settle architecture before writing features.</p>
+
+      <h3>Why I'm telling this story</h3>
+      <p>This was my first production project, and I was trusted with a full rewrite. I love codebases that challenge me, and I enjoy taking a broken one and making it sound again.</p>
+
+      <div class="links">
+        <a class="btn store" href="https://store.steampowered.com/app/1588790/Puzzle_Dazzle/">Puzzle Dazzle on Steam</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section wrap" id="hashi-case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Fixing a tutorial using platform data</h2>
+      <p class="sub">Blobbu’s Adventures: Hashi · Solo project · Tested on CrazyGames</p>
+    </div>
+    <article class="case reveal" style="--c:#7c6cff">
+      <h3>The problem</h3>
+      <p>When I first put Hashi on CrazyGames, conversion was poor: only about 18% of players who clicked to play stayed for more than a minute. Hashi is a rule-heavy logic puzzle, so I had built a long tutorial that explained every rule up front, because I assumed players needed to know them all before starting. The data said otherwise. The tutorial was taking too long to hand players control of the game.</p>
+
+      <h3>The hypothesis</h3>
+      <p>Web players have almost no cost to leave. If the game isn't fun within seconds, they click another one. My tutorial was built for a player who commits to learning the game, and web audiences don't behave like that.</p>
+
+      <h3>What I changed</h3>
+      <p>I redid the tutorial from scratch. It now shows only the rules relevant to the moment, uses as little text as possible, and gets players playing quickly. The remaining rules are introduced when they matter instead of up front.</p>
+
+      <h3>Result</h3>
+      <p>After I uploaded the new version, average daily conversion rose from about 18% to a steady 35-40%.</p>
+      <figure>
+        <img src="assets/img/hashi-crazygames-conversion.png" alt="CrazyGames analytics: gameplay conversion graph for Hashi, with Top 20%, Bottom 20% and Your Game reference lines" width="562" height="562" loading="lazy">
+        <figcaption>CrazyGames gameplay conversion dashboard for Hashi.</figcaption>
+      </figure>
+
+      <h3>Player response</h3>
+      <p>The game itself landed well with the players who stayed. It earned a 9.2/10 rating across 65 votes, and a few players came back over three to four days to finish the whole game, which is unusual for web games.</p>
+
+      <h3>Platform fit</h3>
+      <p>Even so, Hashi didn't go live on CrazyGames. The platform's players want fast-paced, constantly rewarding games, and Hashi is a slow, systematic puzzle. The conversion gains showed the tutorial was fixable and the ratings showed players who found the game enjoyed it, but the match between the game and the platform's audience wasn't there. I took that as a lesson in choosing the platform for the game, not the other way round, and released Hashi on Google Play, where its audience fits better.</p>
+
+      <h3>What I learned</h3>
+      <p>Tutorials for web audiences should be minimal and nearly text-free, because the cost of leaving is so low. More broadly, I learned how the post-launch lifecycle works: test with real players, read the data, fix what's fixable, and recognise when the problem is platform fit rather than the game itself.</p>
+
+      <div class="links">
+        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN">Hashi on Google Play</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section wrap" id="hashi-solver-case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Building a solver that rejects bad puzzles</h2>
+      <p class="sub">Blobbu’s Adventures: Hashi · Solo project</p>
+    </div>
+    <article class="case reveal" style="--c:#7c6cff">
+      <h3>The problem</h3>
+      <p>I sourced candidate puzzles from an open-source Node.js generator, but a generator only produces puzzles, not good ones. Many have multiple solutions or can only be finished by guessing and backtracking. As a long-time puzzle player, I find those the most frustrating kind, so I decided none would reach the game.</p>
+
+      <h3>The approach</h3>
+      <p>I wrote a solver in Unity that solves puzzles the way a person would, with logical deduction only:</p>
+      <ul class="points">
+        <li>It makes repeated passes over the whole puzzle, applying the best available logical move each time.</li>
+        <li>Each type of logical move has a weight reflecting how hard it is for a player to spot, so every puzzle gets a difficulty score based on the moves it needed.</li>
+        <li>It keeps iterating until the puzzle is solved, or until three consecutive passes change nothing, which means it's stuck.</li>
+        <li>A puzzle that gets solved becomes a candidate for the game. One that doesn't is rejected. That removes anything that would force a guess, along with any ambiguous puzzles.</li>
+      </ul>
+
+      <h3>Result</h3>
+      <p>Out of the generated puzzles, about 1,000 passed validation. Every puzzle in the game can be solved by logic alone, with one solution and no guessing.</p>
+
+      <h3>What I learned</h3>
+      <p>The hard part of puzzle design isn't generating content, it's deciding what to throw away. Modelling how a human reasons gave me both a quality filter and a measurable idea of difficulty.</p>
+
+      <div class="links">
+        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN">Hashi on Google Play</a>
+      </div>
+    </article>
+  </section>
+
   <section class="section wrap" id="experience">
     <div class="sec-head reveal">
       <p class="kicker">Experience</p>
@@ -252,7 +361,7 @@
       <li class="reveal">
         <span class="when">2024 – Present</span>
         <h3>Independent Game Developer · Solo projects</h3>
-        <p>Designing, building and shipping my own games alongside client and studio work. Shipped Blobbu’s Adventures (puzzle solver, level generator, editor tools) and Blobbu: Big Appetite (economy balancing and difficulty tuning) on my own.</p>
+        <p>Designing, building and shipping my own games alongside client and studio work. Shipped Blobbu’s Adventures (logic solver, editor tools) and Blobbu: Big Appetite (economy balancing and difficulty tuning) on my own. Used platform data to redesign Hashi’s tutorial and built a logic solver that rejects puzzles needing guesses.</p>
       </li>
       <li class="reveal">
         <span class="when">Feb 2025 – Nov 2026</span>
@@ -267,7 +376,7 @@
       <li class="reveal">
         <span class="when">Jun 2024 – Sep 2024</span>
         <h3>Game Developer Intern · Smash Game Studios</h3>
-        <p>Worked on Puzzle Dazzle for Steam: refactored core systems and optimized CPU-heavy logic for low-end hardware.</p>
+        <p>Worked on Puzzle Dazzle for Steam: proposed and carried out a rewrite of its legacy codebase so the game stays playable on low-end hardware. <a href="#puzzle-dazzle-case-study">Read the case study</a>.</p>
       </li>
     </ol>
   </section>

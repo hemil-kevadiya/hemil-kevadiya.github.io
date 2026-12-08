@@ -136,7 +136,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .clip .rec i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d4d}
 .clip-title{margin-top:6px!important;font:600 1.05rem/1.3 var(--display);color:var(--text)}
 .clip-note{margin-top:4px!important;font-size:.85rem;color:var(--muted)}
-@media (max-width:900px){.clip{grid-template-columns:120px 1fr}.clip figcaption{grid-column:2}}
+.clip.land{grid-template-columns:repeat(2,1fr)}
+.clip.land .clip-vid{aspect-ratio:16/9}
+@media (max-width:900px){.clip{grid-template-columns:120px 1fr}.clip figcaption{grid-column:2}.clip.land{grid-template-columns:1fr}.clip.land figcaption{grid-column:auto}}
 
 /* grid cards */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}

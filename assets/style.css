@@ -160,7 +160,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 
 #case-studies{padding-bottom:0}
 #case-studies+.section{padding-top:0}
-.nav-links .short{display:none}
 @media (max-width:600px){.nav-links .long{display:none}.nav-links .short{display:inline}.nav-links a{padding:8px 5px}}
 
 /* wip */

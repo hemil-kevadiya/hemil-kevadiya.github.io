@@ -75,8 +75,10 @@
   var lb = document.querySelector('.lightbox');
   var lbImg = lb.querySelector('img');
   var lbCap = lb.querySelector('figcaption');
+  var lbVid = lb.querySelector('video');
   var set = [], idx = 0;
   var show = function (i) {
+    lbVid.pause(); lbVid.hidden = true; lbImg.hidden = false;
     idx = (i + set.length) % set.length;
     lbImg.src = set[idx].src;
     lbImg.alt = set[idx].alt;
@@ -93,11 +95,27 @@
       });
     });
   });
+  // Recording viewer: same lightbox, playing the clip with full controls.
+  var showClip = function (v) {
+    v.pause();
+    set = [];
+    lbImg.hidden = true;
+    lbVid.hidden = false;
+    lbVid.src = v.currentSrc || v.src;
+    lbVid.poster = v.poster;
+    lbCap.textContent = v.getAttribute('aria-label');
+    lb.querySelectorAll('.lb-nav').forEach(function (b) { b.hidden = true; });
+    if (lb.showModal) lb.showModal();
+    lbVid.currentTime = v.currentTime;
+    var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+  };
+  lb.addEventListener('close', function () { lbVid.pause(); });
   lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
   lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
   lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
   lb.addEventListener('keydown', function (e) {
+    if (!set.length) return;
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
   });
@@ -109,6 +127,13 @@
       if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     };
     box.addEventListener('click', toggle);
+    var full = document.createElement('button');
+    full.type = 'button';
+    full.className = 'clip-full';
+    full.setAttribute('aria-label', 'Open recording full screen');
+    full.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    full.addEventListener('click', function (e) { e.stopPropagation(); showClip(v); });
+    box.appendChild(full);
     v.addEventListener('play', function () { c.classList.add('playing'); });
     v.addEventListener('pause', function () { c.classList.remove('playing'); });
     v.addEventListener('ended', function () { c.classList.remove('playing'); v.currentTime = 0; });

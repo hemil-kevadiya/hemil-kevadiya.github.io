@@ -131,6 +131,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .clip-time{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font:600 .72rem var(--body)}
 .clip-full{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;transition:transform .2s}
 .clip-full:hover{transform:scale(1.08)}
+.clip-sound{position:absolute;left:6px;bottom:6px;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;transition:transform .2s}
+.clip-sound:hover{transform:scale(1.08)}
 .clip.playing .clip-play,.clip.playing .clip-time{opacity:0;pointer-events:none}
 .clip figcaption{grid-column:2/-1;padding:16px 18px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
 .clip figcaption p{margin:0}

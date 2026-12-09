@@ -103,6 +103,7 @@
     lbVid.hidden = false;
     lbVid.src = v.currentSrc || v.src;
     lbVid.poster = v.poster;
+    lbVid.muted = v.muted;
     lbCap.textContent = v.getAttribute('aria-label');
     lb.querySelectorAll('.lb-nav').forEach(function (b) { b.hidden = true; });
     if (lb.showModal) lb.showModal();
@@ -134,6 +135,21 @@
     full.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
     full.addEventListener('click', function (e) { e.stopPropagation(); showClip(v); });
     box.appendChild(full);
+    if (!v.hasAttribute('data-silent')) {
+      var sound = document.createElement('button');
+      sound.type = 'button';
+      sound.className = 'clip-sound';
+      var paintSound = function () {
+        sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+        sound.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>' +
+          (v.muted ? '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/>'
+                   : '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>') + '</svg>';
+      };
+      sound.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; });
+      v.addEventListener('volumechange', paintSound);
+      paintSound();
+      box.appendChild(sound);
+    }
     v.addEventListener('play', function () { c.classList.add('playing'); });
     v.addEventListener('pause', function () { c.classList.remove('playing'); });
     v.addEventListener('ended', function () { c.classList.remove('playing'); v.currentTime = 0; });

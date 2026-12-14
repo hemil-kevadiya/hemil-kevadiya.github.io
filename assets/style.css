@@ -38,8 +38,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 :root[data-theme="light"] .i-sun{display:block}:root[data-theme="light"] .i-moon{display:none}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .i-sun{display:block}:root:not([data-theme="dark"]) .i-moon{display:none}}
 .logo,.theme-btn{flex:none}
-@media (max-width:600px){.nav-in{gap:8px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:.88rem}.nav-links a[href="#skills"]{display:none}}
-@media (max-width:360px){.nav-links a[href="#experience"]{display:none}}
+@media (max-width:600px){.nav-in{gap:8px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:.88rem}.nav-links a[href="#skills"],.nav-links a[href="#experience"]{display:none}}
+@media (max-width:360px){.nav-links a[href="#work"]{display:none}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font:600 .95rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
@@ -185,6 +185,20 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .cs-toggle{margin-top:20px}
 .js .cs-body:not(.open){display:none}
 @media (max-width:600px){.nav-links .long{display:none}.nav-links .short{display:inline}.nav-links a{padding:8px 5px}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+.service{display:flex;flex-direction:column;padding:28px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 60%);border:1px solid var(--line);transition:border-color .3s}
+.service:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.service h3{font-size:1.35rem;margin-bottom:8px}
+.service p{margin:0;color:var(--muted)}
+.service .btn{align-self:flex-start;margin-top:auto}
+.service p+.btn{margin-top:18px}
+@media (max-width:760px){.services{grid-template-columns:1fr}}
+
+/* contact intake */
+.intake{list-style:none;margin:16px auto 0;padding:0;max-width:480px;display:grid;gap:6px;color:var(--muted)}
+.intake strong{color:var(--text)}
 
 /* wip */
 .wip{display:flex;gap:20px;align-items:flex-start;padding:26px;border-radius:20px;border:1px dashed color-mix(in srgb,#f5c542 50%,var(--line));background:var(--surface);--c:#f5c542}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Hemil Kevadiya","jobTitle":"Unity Game Developer","url":"https://hemil-kevadiya.github.io/","email":"mailto:hkevadiya1104@gmail.com"}
@@ -79,136 +79,58 @@
     <div class="sec-head reveal">
       <p class="kicker">Featured</p>
       <h2>Solo projects</h2>
+      <p class="sub">Games I designed, built and shipped on my own. Open one for the full breakdown, screenshots and gameplay recording.</p>
     </div>
 
-    <article class="featured reveal" id="hashi-game" style="--c:#7c6cff">
-      <div class="f-text">
-        <div class="tags"><span class="tag">Puzzle</span><span class="tag soft">Solo · Shipped</span></div>
-        <h3>Blobbu’s Adventures: Hashi</h3>
-        <p>A bridge-building logic puzzle I designed, built and shipped on my own. Every level is solvable by logic alone, checked by a custom solver I wrote, and the whole content pipeline runs through tools I wrote for the Unity Editor.</p>
-        <ul class="points">
-          <li><strong>Custom logic solver</strong> that validates and difficulty-rates puzzles, rejecting any that need guessing or have multiple solutions</li>
-          <li><strong>150 levels</strong> on a structured difficulty curve</li>
-          <li><strong>Editor tooling</strong> for authoring and checking puzzles</li>
-          <li><strong>Data-driven tutorial redesign:</strong> raised CrazyGames conversion (players who play past 1 minute) from ~18% to a steady 35-40%</li>
-          <li><strong>Rated 9.2/10 across 65 votes</strong> on CrazyGames, with players returning over several days to finish all 150 levels</li>
-        </ul>
-        <div class="links">
-          <a class="btn store" href="https://just-one-more-build.itch.io/blobbus-adventures">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"/></svg>
-            Play in browser
-          </a>
-          <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.5.7.9.5L20.4 12.9a.6.6 0 0 0 0-1L4.9 2.3c-.4-.2-.9.1-.9.5z"/></svg>
-            Google Play
-          </a>
-          <a class="btn store" href="#hashi-case-study">Read case study: tutorial</a>
-          <a class="btn store" href="#hashi-solver-case-study">Read case study: solver</a>
+    <div class="pgrid">
+      <a class="pcard reveal" id="hashi-game" href="projects/hashi.html" style="--c:#7c6cff">
+        <div class="pcover phones">
+          <img src="assets/img/blobbu-1.jpg" alt="" width="292" height="520" loading="lazy">
+          <img src="assets/img/blobbu-2.jpg" alt="" width="292" height="520" loading="lazy">
+          <img src="assets/img/blobbu-3.jpg" alt="" width="292" height="520" loading="lazy">
         </div>
-      </div>
-      <div class="f-media">
-      <div class="f-shots gallery">
-        <button class="shot tall"><img src="assets/img/blobbu-1.jpg" alt="Blobbu’s Adventures: level 64 puzzle with hints highlighted" width="292" height="520" loading="lazy"></button>
-        <button class="shot tall"><img src="assets/img/blobbu-2.jpg" alt="Blobbu’s Adventures: level 19 solved with all islands connected" width="292" height="520" loading="lazy"></button>
-        <button class="shot tall"><img src="assets/img/blobbu-3.jpg" alt="Blobbu’s Adventures: level 137 puzzle, partly connected" width="292" height="520" loading="lazy"></button>
-        <button class="shot tall"><img src="assets/img/blobbu-4.jpg" alt="Blobbu’s Adventures: level 72 puzzle with Blobbu building a bridge" width="292" height="520" loading="lazy"></button>
-      </div>
-      <figure class="clip">
-        <div class="clip-vid">
-          <video src="assets/video/blobbu-hashi.mp4" poster="assets/img/blobbu-hashi-poster.jpg" playsinline preload="metadata" width="540" height="1200" aria-label="Blobbu’s Adventures gameplay recording"></video>
-          <button class="clip-play" type="button" aria-label="Play gameplay recording"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
-          <span class="clip-time">0:40</span>
+        <div class="pcard-body">
+          <div class="tags"><span class="tag">Puzzle</span><span class="tag soft">Solo · Shipped</span></div>
+          <h3>Blobbu’s Adventures: Hashi</h3>
+          <p>A bridge-building logic puzzle with 150 levels, every one checked by a custom solver I wrote.</p>
+          <p class="pstat">Rated 9.2/10 on CrazyGames · conversion 18% → 35-40%</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-        <figcaption>
-          <p class="rec"><i aria-hidden="true"></i>Gameplay recording</p>
-          <p class="clip-title">Blobbu’s Adventures: Hashi</p>
-          <p class="clip-note">Screen recording of the game in play. Tap to play or pause.</p>
-        </figcaption>
-      </figure>
-      </div>
-    </article>
+      </a>
 
-    <article class="featured reveal" style="--c:#9acd32">
-      <div class="f-text">
-        <div class="tags"><span class="tag">Arcade · Casual</span><span class="tag soft">Solo · Released on itch.io</span></div>
-        <h3>Blobbu: Big Appetite</h3>
-        <p>A small arcade game built around one simple, satisfying mechanic: steer a hungry Blobbu around town and suck up everything that isn’t nailed down. I scoped it small on purpose so I could focus on making that single mechanic feel great and finish the game.</p>
-        <ul class="points">
-          <li><strong>Economy balancing:</strong> tuned coin and material rewards, upgrade costs and the pace of rebuilding the town</li>
-          <li><strong>Difficulty tuning:</strong> adjusted run length, belly capacity and item sizes so runs stay challenging as Blobbu grows</li>
-          <li><strong>Combo and Frenzy system</strong> that rewards fast, greedy play with faster suction and bigger payouts</li>
-          <li><strong>Visible progression:</strong> upgrades physically grow Blobbu, and houses rise stage by stage as you restore the street</li>
-          <li><strong>Runs in the browser</strong> on desktop and phone</li>
-        </ul>
-        <div class="links">
-          <a class="btn store" href="https://just-one-more-build.itch.io/blobbu-big-appetite">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"/></svg>
-            Play in browser
-          </a>
+      <a class="pcard reveal" href="projects/you-said-left.html" style="--c:#ff8a3d">
+        <div class="pcover"><img class="fill" src="assets/img/you-said-left-2.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="pcard-body">
+          <div class="tags"><span class="tag">Co-op · 2 players</span><span class="tag soft">Solo · In development</span></div>
+          <h3>You Said LEFT!</h3>
+          <p>A co-op parking game: one player steers, the other works the pedals, and you have to talk to park.</p>
+          <p class="pstat">Two players, one car, split controls</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </div>
-      <div class="f-media">
-      <div class="f-shots land-shots gallery">
-        <button class="shot land"><img src="assets/img/big-appetite-1.jpg" alt="Blobbu: Big Appetite: Frenzy mode with a x10 combo, sucking up junk" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/big-appetite-2.jpg" alt="Blobbu: Big Appetite: rare items appearing across the field" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/big-appetite-3.jpg" alt="Blobbu: Big Appetite: Belly Full results screen with rewards" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/big-appetite-4.jpg" alt="Blobbu: Big Appetite: the town being restored" width="1280" height="720" loading="lazy"></button>
-      </div>
-      <figure class="clip land">
-        <div class="clip-vid">
-          <video src="assets/video/big-appetite.mp4" poster="assets/img/big-appetite-poster.jpg" playsinline preload="metadata" width="1280" height="720" aria-label="Blobbu: Big Appetite gameplay recording"></video>
-          <button class="clip-play" type="button" aria-label="Play gameplay recording"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
-          <span class="clip-time">0:33</span>
-        </div>
-        <figcaption>
-          <p class="rec"><i aria-hidden="true"></i>Gameplay recording</p>
-          <p class="clip-title">Blobbu: Big Appetite</p>
-          <p class="clip-note">Screen recording of the game in play. Tap to play or pause.</p>
-        </figcaption>
-      </figure>
-      </div>
-    </article>
+      </a>
 
-    <article class="featured reveal" style="--c:#4da3ff">
-      <div class="f-text">
-        <div class="tags"><span class="tag">Multiplayer · Arena</span><span class="tag soft">Solo · Learning project</span></div>
-        <h3>Dash &amp; Grab</h3>
-        <p>A learning project: I built it to get hands-on with online multiplayer and networking fundamentals. It’s a fast arena game for 2–4 players, played top-down in 3D. Everyone races to grab coins in a walled, neon sci-fi arena, with rare Big Coins worth +5 and a dash you can use to reach a coin first or ram a rival and knock their coins loose. Rounds last 120 seconds, and the player with the most coins wins.</p>
-        <ul class="points">
-          <li><strong>Server-authoritative:</strong> the server decides every pickup and keeps the scores</li>
-          <li><strong>Client-side prediction:</strong> your own coin pickups are predicted locally, so they feel instant even with lag</li>
-          <li><strong>Dash and stun:</strong> a burst of speed on a cooldown; a ram stuns the opponent and makes them drop coins</li>
-          <li><strong>Easy to join:</strong> LAN join code or Unity Relay, which also lets the WebGL build play</li>
-          <li><strong>Built with</strong> Unity 6 and Netcode for GameObjects</li>
-        </ul>
-        <div class="links">
-          <a class="btn store" href="https://just-one-more-build.itch.io/coin-rush">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"/></svg>
-            Play in browser
-          </a>
+      <a class="pcard reveal" href="projects/big-appetite.html" style="--c:#9acd32">
+        <div class="pcover"><img class="fill" src="assets/img/big-appetite-1.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="pcard-body">
+          <div class="tags"><span class="tag">Arcade · Casual</span><span class="tag soft">Solo · Released on itch.io</span></div>
+          <h3>Blobbu: Big Appetite</h3>
+          <p>Steer a hungry Blobbu around town and suck up everything that isn’t nailed down.</p>
+          <p class="pstat">Economy balancing, combos and Frenzy mode</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </div>
-      <div class="f-media">
-      <div class="f-shots land-shots gallery">
-        <button class="shot land"><img src="assets/img/coin-rush-1.jpg" alt="Dash &amp; Grab: four-player lobby with a join code" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/coin-rush-2.jpg" alt="Dash &amp; Grab: a dash trail across the neon arena" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/coin-rush-3.jpg" alt="Dash &amp; Grab: a dash hit stunning an opponent" width="1280" height="720" loading="lazy"></button>
-        <button class="shot land"><img src="assets/img/coin-rush-4.jpg" alt="Dash &amp; Grab: Big Coin announcement worth +5" width="1280" height="720" loading="lazy"></button>
-      </div>
-      <figure class="clip land">
-        <div class="clip-vid">
-          <video src="assets/video/coin-rush.mp4" poster="assets/img/coin-rush-poster.jpg" playsinline preload="metadata" width="1280" height="720" aria-label="Dash &amp; Grab gameplay recording"></video>
-          <button class="clip-play" type="button" aria-label="Play gameplay recording"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
-          <span class="clip-time">2:02</span>
+      </a>
+
+      <a class="pcard reveal" href="projects/dash-and-grab.html" style="--c:#4da3ff">
+        <div class="pcover"><img class="fill" src="assets/img/coin-rush-2.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="pcard-body">
+          <div class="tags"><span class="tag">Multiplayer · Arena</span><span class="tag soft">Solo · Learning project</span></div>
+          <h3>Dash &amp; Grab</h3>
+          <p>A fast online arena game for 2–4 players: grab coins, dash, and ram rivals to knock theirs loose.</p>
+          <p class="pstat">Server-authoritative netcode with client-side prediction</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-        <figcaption>
-          <p class="rec"><i aria-hidden="true"></i>Gameplay recording</p>
-          <p class="clip-title">Dash &amp; Grab</p>
-          <p class="clip-note">Screen recording of the game in play. Tap to play or pause.</p>
-        </figcaption>
-      </figure>
-      </div>
-    </article>
+      </a>
+    </div>
 
     <div class="sec-head reveal" id="client-games">
       <p class="kicker">Professional work</p>
@@ -216,107 +138,71 @@
       <p class="sub">Developed entirely by me at BooBoo Games (Feb 2025 – Nov 2026), from first prototype to store release. Plus an internship project at Smash Game Studios.</p>
     </div>
 
-    <div class="grid">
-      <article class="card reveal" id="dig-n-drop" style="--c:#22c3a6">
-        <div class="gallery shots-row">
-          <button class="shot tall"><img src="assets/img/dig-n-drop-1.jpg" alt="Dig N Drop: a dug path guiding coins through sand" width="292" height="520" loading="lazy"></button>
-        </div>
-        <div class="card-body">
+    <div class="pgrid small">
+      <a class="pcard reveal" id="dig-n-drop" href="projects/dig-n-drop.html" style="--c:#22c3a6">
+        <div class="pcover phones"><img src="assets/img/dig-n-drop-1.jpg" alt="" width="292" height="520" loading="lazy"></div>
+        <div class="pcard-body">
           <div class="tags"><span class="tag">Puzzle</span><span class="tag soft">BooBoo Games</span></div>
           <h3>Dig N Drop</h3>
-          <p>Draw paths through soft sand to guide falling objects into waiting trucks, unlocking new trucks and objects along the way.</p>
-          <p class="role"><span>My work</span> Built the whole game end to end: sand-digging gameplay (optimized to a smooth 60 FPS), level progression, UI, SDK integration and store releases.</p>
-          <div class="links">
-            <a class="btn store" href="https://play.google.com/store/apps/details?id=com.ridsvaz.digndrop&amp;hl=en_IN">Google Play</a>
-            <a class="btn store" href="https://apps.apple.com/us/app/dig-n-drop/id6754874932">App Store</a>
-          </div>
+          <p>Draw paths through sand to guide falling objects into trucks.</p>
+          <p class="pstat">Sand digging optimized to 60 FPS</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="card reveal" style="--c:#ff8a3d">
-        <div class="gallery shots-row">
-          <button class="shot square"><img src="assets/img/idle-zen-merge-1.jpg" alt="Idle Zen Merge: sparks breaking an object, with upgrade panel" width="520" height="520" loading="lazy"></button>
-          <button class="shot square"><img src="assets/img/idle-zen-merge-2.jpg" alt="Idle Zen Merge: sparks clearing a large object" width="520" height="520" loading="lazy"></button>
+      <a class="pcard reveal" href="projects/idle-zen-merge.html" style="--c:#ff8a3d">
+        <div class="pcover phones">
+          <img class="sq" src="assets/img/idle-zen-merge-1.jpg" alt="" width="520" height="520" loading="lazy">
+          <img class="sq" src="assets/img/idle-zen-merge-2.jpg" alt="" width="520" height="520" loading="lazy">
         </div>
-        <div class="card-body">
+        <div class="pcard-body">
           <div class="tags"><span class="tag">Idle / Merge</span><span class="tag soft">BooBoo Games</span></div>
           <h3>Idle Zen Merge</h3>
-          <p>A relaxing idle game where you merge sparks into stronger shards that break objects, with auto-targeting sparks and a prestige system.</p>
-          <p class="role"><span>My work</span> Built the whole game end to end: merge and auto-targeting gameplay, upgrade and prestige systems, idle economy, UI, SDK integration and store releases.</p>
-          <div class="links">
-            <a class="btn store" href="https://play.google.com/store/apps/details?id=com.mobileesports.idlezenmerge&amp;hl=en_IN">Google Play</a>
-            <a class="btn store" href="https://apps.apple.com/de/app/idle-zen-merge/id6757469346">App Store</a>
-          </div>
+          <p>Merge sparks into shards that break objects, with a prestige system.</p>
+          <p class="pstat">Idle economy, upgrades and prestige</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="card reveal" style="--c:#f5c542">
-        <div class="gallery shots-row">
-          <button class="shot tall"><img src="assets/img/gold-merge-miners-1.jpg" alt="Gold Merge Miners: merging tools above a grid of blocks" width="292" height="520" loading="lazy"></button>
-          <button class="shot tall"><img src="assets/img/gold-merge-miners-2.jpg" alt="Gold Merge Miners: boss level screen" width="292" height="520" loading="lazy"></button>
+      <a class="pcard reveal" href="projects/gold-merge-miners.html" style="--c:#f5c542">
+        <div class="pcover phones">
+          <img src="assets/img/gold-merge-miners-1.jpg" alt="" width="292" height="520" loading="lazy">
+          <img src="assets/img/gold-merge-miners-2.jpg" alt="" width="292" height="520" loading="lazy">
         </div>
-        <div class="card-body">
+        <div class="pcard-body">
           <div class="tags"><span class="tag">Merge / Puzzle</span><span class="tag soft">BooBoo Games</span></div>
           <h3>Gold Merge Miners</h3>
-          <p>Merge tools before dropping them to break highlighted blocks and complete mining challenges across levels of rising difficulty.</p>
-          <p class="role"><span>My work</span> Built the whole game end to end: merge-and-drop tool mechanics, block-breaking levels and boss stages, UI, SDK integration and store releases.</p>
-          <div class="links">
-            <a class="btn store" href="https://play.google.com/store/apps/details?id=com.mobileesports.goldmergeminers&amp;hl=en_IN">Google Play</a>
-            <a class="btn store" href="https://apps.apple.com/us/app/gold-merge-miners/id6759961328">App Store</a>
-          </div>
+          <p>Merge tools, then drop them to break blocks and beat mining challenges.</p>
+          <p class="pstat">Block-breaking levels and boss stages</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="card reveal" style="--c:#4da3ff">
-        <div class="gallery shots-row">
-          <button class="shot slim"><img src="assets/img/planet-miner-1.jpg" alt="Planet Miner: rocket hovering above a planet" width="234" height="520" loading="lazy"></button>
-          <button class="shot slim"><img src="assets/img/planet-miner-2.jpg" alt="Planet Miner: rocket drilling into a planet and collecting quartz" width="234" height="520" loading="lazy"></button>
+      <a class="pcard reveal" href="projects/planet-miner.html" style="--c:#4da3ff">
+        <div class="pcover phones">
+          <img src="assets/img/planet-miner-1.jpg" alt="" width="234" height="520" loading="lazy">
+          <img src="assets/img/planet-miner-2.jpg" alt="" width="234" height="520" loading="lazy">
         </div>
-        <div class="card-body">
+        <div class="pcard-body">
           <div class="tags"><span class="tag">Simulation</span><span class="tag soft">BooBoo Games</span></div>
           <h3>Planet Miner</h3>
-          <p>A space game where you crush planets, collect resources, and merge and upgrade equipment and modules on your rocket ship.</p>
-          <p class="role"><span>My work</span> Built the whole game end to end: planet destruction, resource collection, module merge and upgrade systems, UI, SDK integration and store releases.</p>
-          <div class="links">
-            <a class="btn store" href="https://play.google.com/store/apps/details?id=com.mobileesports.planetminer&amp;hl=en_IN">Google Play</a>
-            <a class="btn store" href="https://apps.apple.com/br/app/bitcoin-planet-miner/id6770876735?l=en-GB">App Store</a>
-          </div>
+          <p>Crush planets, collect resources, and upgrade your rocket ship.</p>
+          <p class="pstat">Module merge and upgrade systems</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </article>
+      </a>
 
-      <article class="card wide reveal" style="--c:#ff4d8d">
-        <div class="gallery shots-row">
-          <button class="shot land"><img src="assets/img/puzzle-dazzle-1.jpg" alt="Puzzle Dazzle: matching blocks against a glowing underwater backdrop" width="640" height="360" loading="lazy"></button>
-          <button class="shot land"><img src="assets/img/puzzle-dazzle-2.jpg" alt="Puzzle Dazzle: blocks bursting in a neon retro landscape" width="640" height="360" loading="lazy"></button>
-          <button class="shot land"><img src="assets/img/puzzle-dazzle-3.jpg" alt="Puzzle Dazzle: block stack with a blue particle backdrop" width="640" height="360" loading="lazy"></button>
-        </div>
-        <div class="card-body">
+      <a class="pcard reveal" href="projects/puzzle-dazzle.html" style="--c:#ff4d8d">
+        <div class="pcover"><img class="fill" src="assets/img/puzzle-dazzle-2.jpg" alt="" width="640" height="360" loading="lazy"></div>
+        <div class="pcard-body">
           <div class="tags"><span class="tag">Puzzle · PC</span><span class="tag soft">Internship · Smash Game Studios</span></div>
           <h3>Puzzle Dazzle</h3>
-          <p>A block-matching puzzle game where music and visuals move together, with 50+ handcrafted levels in Arcade Mode and a Survival Mode with global leaderboards. Released on Steam.</p>
-          <p class="role"><span>My work</span> Proposed and carried out a rewrite of the legacy codebase: event-driven architecture, data-driven levels and an allocation-free game loop, so the game stays playable on low-end machines.</p>
-          <div class="links">
-            <a class="btn store" href="https://store.steampowered.com/app/1588790/Puzzle_Dazzle/">Steam</a>
-            <a class="btn store" href="#puzzle-dazzle-case-study">Read case study</a>
-          </div>
+          <p>A music-driven block-matching game, released on Steam.</p>
+          <p class="pstat">Legacy codebase rewrite in ~3 weeks</p>
+          <span class="more">View project <i aria-hidden="true">→</i></span>
         </div>
-      </article>
+      </a>
     </div>
-
-    <div class="sec-head reveal">
-      <p class="kicker">In the lab</p>
-      <h2>Currently exploring</h2>
-    </div>
-    <article class="wip reveal" style="--c:#4da3ff">
-      <div class="wip-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
-      </div>
-      <div>
-        <div class="tags"><span class="tag">Multiplayer · 2 players</span><span class="tag soft pulse">Working title</span></div>
-        <h3>You Said Left!</h3>
-        <p>A two-player co-op parking game where one player controls the steering and the other controls the accelerator and brakes, so you have to talk to each other to park the car.</p>
-      </div>
-    </article>
   </section>
 
   <section class="section wrap" id="case-studies">
@@ -324,117 +210,28 @@
       <p class="kicker">Case studies</p>
       <h2>Problems I've solved</h2>
       <p class="sub">Write-ups on a problem, the decision I made and what changed because of it.</p>
-      <button class="btn ghost cs-toggle" type="button" aria-expanded="false" aria-controls="case-studies-body" hidden>Show case studies</button>
+    </div>
+    <div class="cs-list">
+      <a class="cs-link reveal" href="projects/puzzle-dazzle.html#case-study" style="--c:#ff4d8d">
+        <span class="cs-game">Puzzle Dazzle · Steam</span>
+        <h3>Rescuing a tangled codebase in 3 weeks</h3>
+        <p>A rewrite that removed the GC spikes making the game unplayable on low-end machines.</p>
+        <span class="more">Read case study <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="cs-link reveal" href="projects/hashi.html#tutorial-case-study" style="--c:#7c6cff">
+        <span class="cs-game">Blobbu’s Adventures: Hashi</span>
+        <h3>Doubling player conversion with a tutorial fix</h3>
+        <p>CrazyGames conversion went from ~18% to a steady 35-40% after a data-driven redesign.</p>
+        <span class="more">Read case study <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="cs-link reveal" href="projects/hashi.html#solver-case-study" style="--c:#7c6cff">
+        <span class="cs-game">Blobbu’s Adventures: Hashi</span>
+        <h3>Shipping 150 levels with zero unfair puzzles</h3>
+        <p>A logic solver that rejects any puzzle needing a guess, and rates the rest by difficulty.</p>
+        <span class="more">Read case study <i aria-hidden="true">→</i></span>
+      </a>
     </div>
   </section>
-
-  <div class="cs-body" id="case-studies-body">
-  <section class="section wrap" id="puzzle-dazzle-case-study" data-nav="case-studies">
-    <div class="sec-head reveal">
-      <p class="kicker">Case study</p>
-      <h2>Rescuing a tangled codebase in 3 weeks</h2>
-      <p class="sub">Puzzle Dazzle · Game Developer Intern, Smash Game Studios (Jun–Sep 2024) · Steam</p>
-    </div>
-    <article class="case reveal" style="--c:#ff4d8d">
-      <h3>The problem</h3>
-      <p>I joined Puzzle Dazzle, a music-driven block-matching game for Steam, with a codebase that was hard to extend and, worse, became unplayable after a certain point in a session. Systems depended on each other everywhere: the UI told the game manager to advance the level, and the level manager reached back into the UI to update it. Objects were referenced by strings. Levels were hard-coded, so adding one meant editing five different classes. The main loop was built on async/await, which allocated garbage constantly; the resulting GC spikes grew until the game stuttered badly enough to stop being playable on low-end machines.</p>
-
-      <h3>The decision</h3>
-      <p>The game degraded the longer it ran, and the cause was in the architecture, so bug fixes couldn't solve it. Patching would have cost more time than replacing it, so I proposed a rewrite to my lead and got the go-ahead. I rewrote the codebase in roughly 15–20 days.</p>
-
-      <h3>What I changed</h3>
-      <ul class="points">
-        <li><strong>Event-driven architecture:</strong> systems communicate through events (publish/subscribe) and don't know each other exist. The UI subscribes to game events and gameplay code never references UI, so each system can change independently.</li>
-        <li><strong>Data-driven levels:</strong> level definitions moved into ScriptableObjects. Adding a level went from editing five classes to creating one asset.</li>
-        <li><strong>No string lookups:</strong> typed references and enums replaced strings, removing a source of bugs and allocations.</li>
-        <li><strong>Allocation-free game loop:</strong> I removed the async/await-driven loop that was generating garbage, and used object pooling (my first time) for frequently spawned objects.</li>
-      </ul>
-
-      <h3>Result</h3>
-      <p>The game no longer degraded over a session: the GC spikes that made it unplayable were gone, load times improved, bugs dropped, and new levels became quick to add. It shipped on Steam with 50+ handcrafted levels, an arcade mode and a survival mode with global leaderboards.</p>
-
-      <h3>What I learned</h3>
-      <p>Task-based async/await in a per-frame loop allocates on every call, and that garbage is what causes GC spikes. I now keep gameplay loops allocation-free and settle architecture before writing features.</p>
-
-      <h3>Why I'm telling this story</h3>
-      <p>This was my first production project, and I was trusted with a full rewrite. I love codebases that challenge me, and I enjoy taking a broken one and making it sound again.</p>
-
-      <div class="links">
-        <a class="btn store" href="https://store.steampowered.com/app/1588790/Puzzle_Dazzle/">Puzzle Dazzle on Steam</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="section wrap" id="hashi-case-study" data-nav="case-studies">
-    <div class="sec-head reveal">
-      <p class="kicker">Case study</p>
-      <h2>Doubling player conversion with a tutorial fix</h2>
-      <p class="sub">Blobbu’s Adventures: Hashi · Solo project · Tested on CrazyGames</p>
-    </div>
-    <article class="case reveal" style="--c:#7c6cff">
-      <h3>The problem</h3>
-      <p>When I first put Hashi on CrazyGames, conversion was poor: only about 18% of players who clicked to play stayed for more than a minute. Hashi is a rule-heavy logic puzzle, so I had built a long tutorial that explained every rule up front, because I assumed players needed to know them all before starting. The data said otherwise. The tutorial was taking too long to hand players control of the game.</p>
-
-      <h3>The hypothesis</h3>
-      <p>Web players have almost no cost to leave. If the game isn't fun within seconds, they click another one. My tutorial was built for a player who commits to learning the game, and web audiences don't behave like that.</p>
-
-      <h3>What I changed</h3>
-      <p>I redid the tutorial from scratch. It now shows only the rules relevant to the moment, uses as little text as possible, and gets players playing quickly. The remaining rules are introduced when they matter instead of up front.</p>
-
-      <h3>Result</h3>
-      <p>After I uploaded the new version, average daily conversion rose from about 18% to a steady 35-40%.</p>
-      <figure>
-        <img src="assets/img/hashi-crazygames-conversion.png" alt="CrazyGames analytics: gameplay conversion graph for Hashi, with Top 20%, Bottom 20% and Your Game reference lines" width="562" height="562" loading="lazy">
-        <figcaption>CrazyGames gameplay conversion dashboard for Hashi.</figcaption>
-      </figure>
-
-      <h3>Player response</h3>
-      <p>The game itself landed well with the players who stayed. It earned a 9.2/10 rating across 65 votes, and a few players came back over three to four days to finish the whole game, which is unusual for web games.</p>
-
-      <h3>Platform fit</h3>
-      <p>Even so, Hashi didn't go live on CrazyGames. The platform's players want fast-paced, constantly rewarding games, and Hashi is a slow, systematic puzzle. The conversion gains showed the tutorial was fixable and the ratings showed players who found the game enjoyed it, but the match between the game and the platform's audience wasn't there. I took that as a lesson in choosing the platform for the game, not the other way round, and released Hashi on Google Play, where its audience fits better.</p>
-
-      <h3>What I learned</h3>
-      <p>Tutorials for web audiences should be minimal and nearly text-free, because the cost of leaving is so low. More broadly, I learned how the post-launch lifecycle works: test with real players, read the data, fix what's fixable, and recognise when the problem is platform fit rather than the game itself.</p>
-
-      <div class="links">
-        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN">Hashi on Google Play</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="section wrap" id="hashi-solver-case-study" data-nav="case-studies">
-    <div class="sec-head reveal">
-      <p class="kicker">Case study</p>
-      <h2>Shipping 150 levels with zero unfair puzzles</h2>
-      <p class="sub">Blobbu’s Adventures: Hashi · Solo project</p>
-    </div>
-    <article class="case reveal" style="--c:#7c6cff">
-      <h3>The problem</h3>
-      <p>I sourced candidate puzzles from an open-source Node.js generator, but a generator only produces puzzles, not good ones. Many have multiple solutions or can only be finished by guessing and backtracking. As a long-time puzzle player, I find those the most frustrating kind, so I decided none would reach the game.</p>
-
-      <h3>The approach</h3>
-      <p>I wrote a solver in Unity that solves puzzles the way a person would, with logical deduction only:</p>
-      <ul class="points">
-        <li>It makes repeated passes over the whole puzzle, applying the best available logical move each time.</li>
-        <li>Each type of logical move has a weight reflecting how hard it is for a player to spot, so every puzzle gets a difficulty score based on the moves it needed.</li>
-        <li>It keeps iterating until the puzzle is solved, or until three consecutive passes change nothing, which means it's stuck.</li>
-        <li>A puzzle that gets solved becomes a candidate for the game. One that doesn't is rejected. That removes anything that would force a guess, along with any ambiguous puzzles.</li>
-      </ul>
-
-      <h3>Result</h3>
-      <p>Out of the generated puzzles, about 1,000 passed validation. Every puzzle in the game can be solved by logic alone, with one solution and no guessing.</p>
-
-      <h3>What I learned</h3>
-      <p>The hard part of puzzle design isn't generating content, it's deciding what to throw away. Modelling how a human reasons gave me both a quality filter and a measurable idea of difficulty.</p>
-
-      <div class="links">
-        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN">Hashi on Google Play</a>
-      </div>
-    </article>
-  </section>
-
-  </div>
 
   <section class="section wrap" id="services">
     <div class="sec-head reveal">
@@ -446,17 +243,17 @@
       <article class="service reveal" style="--c:#ff4d8d">
         <h3>Codebase Rescue</h3>
         <p>A paid audit of your tangled or AI-generated Unity project, then a fixed-scope sprint to refactor, stabilise and document it.</p>
-        <a class="btn store" href="#puzzle-dazzle-case-study">Case study: legacy rewrite</a>
+        <a class="btn store" href="projects/puzzle-dazzle.html#case-study">Case study: legacy rewrite</a>
       </article>
       <article class="service reveal" style="--c:#4da3ff">
         <h3>Platform Port</h3>
         <p>Android ↔ WebGL: web portals, playable ads and store releases, with load size and input tuned for each platform.</p>
-        <a class="btn store" href="#hashi-game">Example: Hashi on web and Android</a>
+        <a class="btn store" href="projects/hashi.html">Example: Hashi on web and Android</a>
       </article>
       <article class="service reveal" style="--c:#22c3a6">
         <h3>Performance &amp; Polish Sprint</h3>
         <p>1–2 weeks of profiling, optimization, refactoring and bug backlog work at a fixed price, aimed at low-end devices.</p>
-        <a class="btn store" href="#dig-n-drop">Example: Dig N Drop at 60 FPS</a>
+        <a class="btn store" href="projects/dig-n-drop.html">Example: Dig N Drop at 60 FPS</a>
       </article>
       <article class="service reveal" style="--c:#f5c542">
         <h3>Full Game Builds</h3>
@@ -490,7 +287,7 @@
       <li class="reveal">
         <span class="when">Jun 2024 – Sep 2024</span>
         <h3>Game Developer Intern · Smash Game Studios</h3>
-        <p>Worked on Puzzle Dazzle for Steam: proposed and carried out a rewrite of its legacy codebase so the game stays playable on low-end hardware. <a href="#puzzle-dazzle-case-study">Read the case study</a>.</p>
+        <p>Worked on Puzzle Dazzle for Steam: proposed and carried out a rewrite of its legacy codebase so the game stays playable on low-end hardware. <a href="projects/puzzle-dazzle.html#case-study">Read the case study</a>.</p>
       </li>
     </ol>
   </section>
@@ -560,6 +357,6 @@
   <button class="lb-nav lb-next" type="button" aria-label="Next screenshot">›</button>
 </dialog>
 
-<script src="assets/main.js?v=5" defer></script>
+<script src="assets/main.js?v=6" defer></script>
 </body>
 </html>

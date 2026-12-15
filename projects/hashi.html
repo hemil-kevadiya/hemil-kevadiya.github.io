@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blobbu’s Adventures: Hashi – Hemil Kevadiya</title>
+<meta name="description" content="A bridge-building logic puzzle I designed, built and shipped solo: custom logic solver, 150 levels, editor tooling and a data-driven tutorial redesign.">
+<meta name="theme-color" content="#0d0d14">
+<link rel="canonical" href="https://hemil-kevadiya.github.io/projects/hashi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blobbu’s Adventures: Hashi – Hemil Kevadiya">
+<meta property="og:description" content="A bridge-building logic puzzle I designed, built and shipped solo: custom logic solver, 150 levels, editor tooling and a data-driven tutorial redesign.">
+<meta property="og:url" content="https://hemil-kevadiya.github.io/projects/hashi.html">
+<meta property="og:image" content="https://hemil-kevadiya.github.io/assets/img/blobbu-2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6cff'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EHK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="logo" href="../" aria-label="Home"><span>HK</span></a>
+    <div class="nav-links">
+      <a href="../#work">Work</a>
+      <a href="../#services">Services</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#contact">Contact</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main" class="wrap project" style="--c:#7c6cff">
+  <header class="p-head">
+    <a class="back" href="../#work">← All projects</a>
+    <p class="kicker">Solo project</p>
+    <h1>Blobbu’s Adventures: Hashi</h1>
+    <div class="tags"><span class="tag">Puzzle</span><span class="tag soft">Solo · Shipped</span></div>
+    <p class="lead">A bridge-building logic puzzle I designed, built and shipped on my own. Every level is solvable by logic alone, checked by a custom solver I wrote, and the whole content pipeline runs through tools I wrote for the Unity Editor.</p>
+    <div class="links">
+          <a class="btn store" href="https://just-one-more-build.itch.io/blobbus-adventures"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"/></svg>
+            Play in browser
+          </a>
+          <a class="btn store" href="https://play.google.com/store/apps/details?id=com.HemilGames.BlobbusAdventures&amp;hl=en_IN"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.5.7.9.5L20.4 12.9a.6.6 0 0 0 0-1L4.9 2.3c-.4-.2-.9.1-.9.5z"/></svg>
+            Google Play
+          </a>
+          <a class="btn store" href="#tutorial-case-study">Case study: tutorial</a>
+          <a class="btn store" href="#solver-case-study">Case study: solver</a>
+    </div>
+  </header>
+
+  <article class="featured reveal">
+    <div class="f-text">
+      <h2>What I built</h2>
+      <ul class="points">
+        <li><strong>Custom logic solver</strong> that validates and difficulty-rates puzzles, rejecting any that need guessing or have multiple solutions</li>
+        <li><strong>150 levels</strong> on a structured difficulty curve</li>
+        <li><strong>Editor tooling</strong> for authoring and checking puzzles</li>
+        <li><strong>Data-driven tutorial redesign:</strong> raised CrazyGames conversion (players who play past 1 minute) from ~18% to a steady 35-40%</li>
+        <li><strong>Rated 9.2/10 across 65 votes</strong> on CrazyGames, with players returning over several days to finish all 150 levels</li>
+      </ul>
+    </div>
+    <div class="f-media">
+      <div class="f-shots gallery">
+        <button class="shot tall"><img src="../assets/img/blobbu-1.jpg" alt="Blobbu’s Adventures: level 64 puzzle with hints highlighted" width="292" height="520" loading="lazy"></button>
+        <button class="shot tall"><img src="../assets/img/blobbu-2.jpg" alt="Blobbu’s Adventures: level 19 solved with all islands connected" width="292" height="520" loading="lazy"></button>
+        <button class="shot tall"><img src="../assets/img/blobbu-3.jpg" alt="Blobbu’s Adventures: level 137 puzzle, partly connected" width="292" height="520" loading="lazy"></button>
+        <button class="shot tall"><img src="../assets/img/blobbu-4.jpg" alt="Blobbu’s Adventures: level 72 puzzle with Blobbu building a bridge" width="292" height="520" loading="lazy"></button>
+      </div>
+      <figure class="clip">
+        <div class="clip-vid">
+          <video src="../assets/video/blobbu-hashi.mp4" poster="../assets/img/blobbu-hashi-poster.jpg" playsinline preload="metadata" width="540" height="1200" aria-label="Blobbu’s Adventures: Hashi gameplay recording"></video>
+          <button class="clip-play" type="button" aria-label="Play gameplay recording"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <span class="clip-time">0:40</span>
+        </div>
+        <figcaption>
+          <p class="rec"><i aria-hidden="true"></i>Gameplay recording</p>
+          <p class="clip-title">Blobbu’s Adventures: Hashi</p>
+          <p class="clip-note">Screen recording of the game in play. Tap to play or pause.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <section class="section" id="tutorial-case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Doubling player conversion with a tutorial fix</h2>
+      <p class="sub">Solo project · Tested on CrazyGames</p>
+    </div>
+    <article class="case reveal">
+      <h3>The problem</h3>
+      <p>When I first put Hashi on CrazyGames, conversion was poor: only about 18% of players who clicked to play stayed for more than a minute. Hashi is a rule-heavy logic puzzle, so I had built a long tutorial that explained every rule up front, because I assumed players needed to know them all before starting. The data said otherwise. The tutorial was taking too long to hand players control of the game.</p>
+
+      <h3>The hypothesis</h3>
+      <p>Web players have almost no cost to leave. If the game isn't fun within seconds, they click another one. My tutorial was built for a player who commits to learning the game, and web audiences don't behave like that.</p>
+
+      <h3>What I changed</h3>
+      <p>I redid the tutorial from scratch. It now shows only the rules relevant to the moment, uses as little text as possible, and gets players playing quickly. The remaining rules are introduced when they matter instead of up front.</p>
+
+      <h3>Result</h3>
+      <p>After I uploaded the new version, average daily conversion rose from about 18% to a steady 35-40%.</p>
+      <figure>
+        <img src="../assets/img/hashi-crazygames-conversion.png" alt="CrazyGames analytics: gameplay conversion graph for Hashi, with Top 20%, Bottom 20% and Your Game reference lines" width="562" height="562" loading="lazy">
+        <figcaption>CrazyGames gameplay conversion dashboard for Hashi.</figcaption>
+      </figure>
+
+      <h3>Player response</h3>
+      <p>The game itself landed well with the players who stayed. It earned a 9.2/10 rating across 65 votes, and a few players came back over three to four days to finish the whole game, which is unusual for web games.</p>
+
+      <h3>Platform fit</h3>
+      <p>Even so, Hashi didn't go live on CrazyGames. The platform's players want fast-paced, constantly rewarding games, and Hashi is a slow, systematic puzzle. The conversion gains showed the tutorial was fixable and the ratings showed players who found the game enjoyed it, but the match between the game and the platform's audience wasn't there. I took that as a lesson in choosing the platform for the game, not the other way round, and released Hashi on Google Play, where its audience fits better.</p>
+
+      <h3>What I learned</h3>
+      <p>Tutorials for web audiences should be minimal and nearly text-free, because the cost of leaving is so low. More broadly, I learned how the post-launch lifecycle works: test with real players, read the data, fix what's fixable, and recognise when the problem is platform fit rather than the game itself.</p>
+    </article>
+  </section>
+
+  <section class="section" id="solver-case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Shipping 150 levels with zero unfair puzzles</h2>
+      <p class="sub">Solo project · Puzzle validation</p>
+    </div>
+    <article class="case reveal">
+      <h3>The problem</h3>
+      <p>I sourced candidate puzzles from an open-source Node.js generator, but a generator only produces puzzles, not good ones. Many have multiple solutions or can only be finished by guessing and backtracking. As a long-time puzzle player, I find those the most frustrating kind, so I decided none would reach the game.</p>
+
+      <h3>The approach</h3>
+      <p>I wrote a solver in Unity that solves puzzles the way a person would, with logical deduction only:</p>
+      <ul class="points">
+        <li>It makes repeated passes over the whole puzzle, applying the best available logical move each time.</li>
+        <li>Each type of logical move has a weight reflecting how hard it is for a player to spot, so every puzzle gets a difficulty score based on the moves it needed.</li>
+        <li>It keeps iterating until the puzzle is solved, or until three consecutive passes change nothing, which means it's stuck.</li>
+        <li>A puzzle that gets solved becomes a candidate for the game. One that doesn't is rejected. That removes anything that would force a guess, along with any ambiguous puzzles.</li>
+      </ul>
+
+      <h3>Result</h3>
+      <p>Out of the generated puzzles, about 1,000 passed validation. Every puzzle in the game can be solved by logic alone, with one solution and no guessing.</p>
+
+      <h3>What I learned</h3>
+      <p>The hard part of puzzle design isn't generating content, it's deciding what to throw away. Modelling how a human reasons gave me both a quality filter and a measurable idea of difficulty.</p>
+    </article>
+  </section>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="puzzle-dazzle.html"><span>← Previous</span>Puzzle Dazzle</a>
+    <a href="you-said-left.html"><span>Next →</span>You Said LEFT!</a>
+  </nav>
+</main>
+
+<footer class="footer wrap">
+  <p>© <span id="year">2026</span> Hemil Kevadiya</p>
+  <a href="../#contact">Get in touch →</a>
+</footer>
+
+<dialog class="lightbox" aria-label="Screenshot viewer">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous screenshot">‹</button>
+  <figure><img alt=""><video controls playsinline hidden></video><figcaption></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next screenshot">›</button>
+</dialog>
+
+<script src="../assets/main.js?v=6" defer></script>
+</body>
+</html>

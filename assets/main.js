@@ -17,7 +17,7 @@
   onScroll();
 
   var links = {};
-  document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
 
   if ('IntersectionObserver' in window) {
     var sections = new IntersectionObserver(function (entries) {
@@ -42,31 +42,9 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Case studies stay collapsed until expanded or linked to directly.
-  var csBody = document.getElementById('case-studies-body');
-  var csToggle = document.querySelector('.cs-toggle');
-  var setCases = function (open) {
-    csBody.classList.toggle('open', open);
-    csToggle.setAttribute('aria-expanded', open);
-    csToggle.textContent = open ? 'Hide case studies' : 'Show case studies';
-  };
-  var openForHash = function (hash) {
-    var target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target && csBody.contains(target) && !csBody.classList.contains('open')) { setCases(true); return true; }
-    return false;
-  };
-  csToggle.hidden = false;
-  csToggle.addEventListener('click', function () { setCases(!csBody.classList.contains('open')); });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a) openForHash(a.getAttribute('href'));
-  });
-  addEventListener('hashchange', function () { openForHash(location.hash); });
-  if (openForHash(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView();
-
   // Copy email.
   var copy = document.querySelector('.copy');
-  copy.addEventListener('click', function () {
+  if (copy) copy.addEventListener('click', function () {
     var done = function () { copy.textContent = 'Copied!'; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(copy.dataset.copy).then(done, function () {});
   });

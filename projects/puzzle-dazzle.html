@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puzzle Dazzle – Hemil Kevadiya</title>
+<meta name="description" content="A music-driven block-matching game on Steam. I proposed and carried out a rewrite of its legacy codebase so it stays playable on low-end machines.">
+<meta name="theme-color" content="#0d0d14">
+<link rel="canonical" href="https://hemil-kevadiya.github.io/projects/puzzle-dazzle.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Puzzle Dazzle – Hemil Kevadiya">
+<meta property="og:description" content="A music-driven block-matching game on Steam. I proposed and carried out a rewrite of its legacy codebase so it stays playable on low-end machines.">
+<meta property="og:url" content="https://hemil-kevadiya.github.io/projects/puzzle-dazzle.html">
+<meta property="og:image" content="https://hemil-kevadiya.github.io/assets/img/puzzle-dazzle-2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6cff'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EHK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="logo" href="../" aria-label="Home"><span>HK</span></a>
+    <div class="nav-links">
+      <a href="../#work">Work</a>
+      <a href="../#services">Services</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#contact">Contact</a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Toggle light and dark theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main" class="wrap project" style="--c:#ff4d8d">
+  <header class="p-head">
+    <a class="back" href="../#work">← All projects</a>
+    <p class="kicker">Internship · Smash Game Studios</p>
+    <h1>Puzzle Dazzle</h1>
+    <div class="tags"><span class="tag">Puzzle · PC</span><span class="tag soft">Internship · Smash Game Studios</span></div>
+    <p class="lead">Game Developer Intern at Smash Game Studios (Jun–Sep 2024). Released on Steam.</p>
+    <div class="links">
+          <a class="btn store" href="https://store.steampowered.com/app/1588790/Puzzle_Dazzle/">Steam</a>
+          <a class="btn store" href="#case-study">Read case study</a>
+    </div>
+  </header>
+
+  <article class="featured reveal">
+    <div class="f-text">
+      <h2>About the game</h2>
+      <p>A block-matching puzzle game where music and visuals move together, with 50+ handcrafted levels in Arcade Mode and a Survival Mode with global leaderboards.</p>
+      <h2>My work</h2>
+      <p>Proposed and carried out a rewrite of the legacy codebase: event-driven architecture, data-driven levels and an allocation-free game loop, so the game stays playable on low-end machines.</p>
+    </div>
+    <div class="f-media">
+      <div class="f-shots gallery land-shots">
+        <button class="shot land"><img src="../assets/img/puzzle-dazzle-1.jpg" alt="Puzzle Dazzle: matching blocks against a glowing underwater backdrop" width="640" height="360" loading="lazy"></button>
+        <button class="shot land"><img src="../assets/img/puzzle-dazzle-2.jpg" alt="Puzzle Dazzle: blocks bursting in a neon retro landscape" width="640" height="360" loading="lazy"></button>
+        <button class="shot land"><img src="../assets/img/puzzle-dazzle-3.jpg" alt="Puzzle Dazzle: block stack with a blue particle backdrop" width="640" height="360" loading="lazy"></button>
+      </div>
+    </div>
+  </article>
+
+  <section class="section" id="case-study">
+    <div class="sec-head reveal">
+      <p class="kicker">Case study</p>
+      <h2>Rescuing a tangled codebase in 3 weeks</h2>
+      <p class="sub">Game Developer Intern, Smash Game Studios (Jun–Sep 2024) · Steam</p>
+    </div>
+    <article class="case reveal">
+      <h3>The problem</h3>
+      <p>I joined Puzzle Dazzle, a music-driven block-matching game for Steam, with a codebase that was hard to extend and, worse, became unplayable after a certain point in a session. Systems depended on each other everywhere: the UI told the game manager to advance the level, and the level manager reached back into the UI to update it. Objects were referenced by strings. Levels were hard-coded, so adding one meant editing five different classes. The main loop was built on async/await, which allocated garbage constantly; the resulting GC spikes grew until the game stuttered badly enough to stop being playable on low-end machines.</p>
+
+      <h3>The decision</h3>
+      <p>The game degraded the longer it ran, and the cause was in the architecture, so bug fixes couldn't solve it. Patching would have cost more time than replacing it, so I proposed a rewrite to my lead and got the go-ahead. I rewrote the codebase in roughly 15–20 days.</p>
+
+      <h3>What I changed</h3>
+      <ul class="points">
+        <li><strong>Event-driven architecture:</strong> systems communicate through events (publish/subscribe) and don't know each other exist. The UI subscribes to game events and gameplay code never references UI, so each system can change independently.</li>
+        <li><strong>Data-driven levels:</strong> level definitions moved into ScriptableObjects. Adding a level went from editing five classes to creating one asset.</li>
+        <li><strong>No string lookups:</strong> typed references and enums replaced strings, removing a source of bugs and allocations.</li>
+        <li><strong>Allocation-free game loop:</strong> I removed the async/await-driven loop that was generating garbage, and used object pooling (my first time) for frequently spawned objects.</li>
+      </ul>
+
+      <h3>Result</h3>
+      <p>The game no longer degraded over a session: the GC spikes that made it unplayable were gone, load times improved, bugs dropped, and new levels became quick to add. It shipped on Steam with 50+ handcrafted levels, an arcade mode and a survival mode with global leaderboards.</p>
+
+      <h3>What I learned</h3>
+      <p>Task-based async/await in a per-frame loop allocates on every call, and that garbage is what causes GC spikes. I now keep gameplay loops allocation-free and settle architecture before writing features.</p>
+
+      <h3>Why I'm telling this story</h3>
+      <p>This was my first production project, and I was trusted with a full rewrite. I love codebases that challenge me, and I enjoy taking a broken one and making it sound again.</p>
+    </article>
+  </section>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="planet-miner.html"><span>← Previous</span>Planet Miner</a>
+    <a href="hashi.html"><span>Next →</span>Blobbu’s Adventures: Hashi</a>
+  </nav>
+</main>
+
+<footer class="footer wrap">
+  <p>© <span id="year">2026</span> Hemil Kevadiya</p>
+  <a href="../#contact">Get in touch →</a>
+</footer>
+
+<dialog class="lightbox" aria-label="Screenshot viewer">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous screenshot">‹</button>
+  <figure><img alt=""><video controls playsinline hidden></video><figcaption></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next screenshot">›</button>
+</dialog>
+
+<script src="../assets/main.js?v=6" defer></script>
+</body>
+</html>

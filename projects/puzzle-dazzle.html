@@ -55,7 +55,7 @@
   <article class="featured reveal">
     <div class="f-text">
       <h2>About the game</h2>
-      <p>A block-matching puzzle game where music and visuals move together, with 50+ handcrafted levels in Arcade Mode and a Survival Mode with global leaderboards.</p>
+      <p>A block-matching puzzle game where music and visuals move together, with 50+ handcrafted levels in Arcade Mode and a Survival Mode.</p>
       <h2>My work</h2>
       <p>Proposed and carried out a rewrite of the legacy codebase: event-driven architecture, data-driven levels and an allocation-free game loop, so the game stays playable on low-end machines.</p>
     </div>
@@ -90,7 +90,7 @@
       </ul>
 
       <h3>Result</h3>
-      <p>The game no longer degraded over a session: the GC spikes that made it unplayable were gone, load times improved, bugs dropped, and new levels became quick to add. It shipped on Steam with 50+ handcrafted levels, an arcade mode and a survival mode with global leaderboards.</p>
+      <p>The game no longer degraded over a session: the GC spikes that made it unplayable were gone, load times improved, bugs dropped, and new levels became quick to add. It shipped on Steam with 50+ handcrafted levels, an arcade mode and a survival mode.</p>
 
       <h3>What I learned</h3>
       <p>Task-based async/await in a per-frame loop allocates on every call, and that garbage is what causes GC spikes. I now keep gameplay loops allocation-free and settle architecture before writing features.</p>

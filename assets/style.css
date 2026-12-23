@@ -223,6 +223,17 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .p-next span{font:500 .82rem var(--body);color:var(--muted)}
 @media (max-width:600px){.p-next{grid-template-columns:1fr}.p-next a:last-child{text-align:left}}
 
+/* privacy policy */
+.legal{max-width:760px}
+.legal h2{font-size:1.4rem;margin:48px 0 12px}
+.legal h3{font-size:1.1rem;margin:28px 0 8px}
+.legal p{margin:0 0 14px;color:var(--muted)}
+.legal ul{margin:0 0 14px;padding-left:20px;color:var(--muted)}
+.legal li{margin-bottom:8px}
+.legal strong{color:var(--text);font-weight:600}
+.legal a{color:var(--text);text-decoration-color:var(--a1);text-underline-offset:3px;overflow-wrap:anywhere}
+.legal a:hover{color:var(--a1)}
+
 /* services */
 .services{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
 .service{display:flex;flex-direction:column;padding:28px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 60%);border:1px solid var(--line);transition:border-color .3s}

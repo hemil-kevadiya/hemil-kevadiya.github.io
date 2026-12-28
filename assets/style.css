@@ -61,7 +61,10 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
 .hero h1{font-size:clamp(2.3rem,5.5vw,3.9rem);font-weight:700}
 .grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead,.contact-alt{text-wrap:balance}
 .lead{font-size:1.12rem;color:var(--muted);max-width:560px;margin:22px 0 0}
+.hero-alt{margin:18px 0 0;font-size:.92rem;color:var(--muted)}
+.hero-alt a{color:var(--text);text-decoration-color:var(--a1);text-underline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .stats dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .stats dd{margin:2px 0 0;font:700 1.15rem var(--display)}
@@ -244,10 +247,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .service p+.btn{margin-top:18px}
 @media (max-width:760px){.services{grid-template-columns:1fr}}
 
-/* contact intake */
-.intake{list-style:none;margin:16px auto 0;padding:0;max-width:480px;display:grid;gap:6px;color:var(--muted)}
-.intake strong{color:var(--text)}
-
 /* timeline */
 .timeline{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
 .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a2))}
@@ -270,6 +269,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 /* contact */
 .contact{text-align:center;padding:56px 24px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 80% at 50% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent),radial-gradient(50% 70% at 50% 100%,color-mix(in srgb,var(--a2) 14%,transparent),transparent),var(--surface)}
 .contact>p:not(.kicker){color:var(--muted);margin:12px auto 0;max-width:480px}
+.contact>.contact-alt:not(.kicker){margin-top:24px;font-size:.9rem}
 .contact .btn.primary{word-break:break-all}
 
 .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:32px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}

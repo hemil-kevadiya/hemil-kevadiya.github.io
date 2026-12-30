@@ -213,6 +213,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.0
 .f-text>p{margin-top:8px}
 .f-shots.few{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;overflow:visible}
 .f-shots.few:has(>:only-child){grid-template-columns:minmax(0,240px)}
+.f-shots.three{grid-template-columns:repeat(3,1fr)}
 .f-shots .square{aspect-ratio:1}
 .f-shots .slim{aspect-ratio:234/520}
 .project>.section{padding:56px 0 0}
